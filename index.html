@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171027">
+  <title>Midnight Wishes 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Itim&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand">✦ MIDNIGHT WISHES <span>2027</span></div>
+    <div class="top-note">a little magic for someone special ♡</div>
+  </header>
+
+  <main id="adminPage" class="page">
+    <section class="intro">
+      <p class="eyebrow">NEW YEAR · NEW MEMORIES</p>
+      <h1>Make a wish come true <span>✧</span></h1>
+      <p>สร้างการ์ดปีใหม่ในแบบของเรา แล้วส่งลิงก์ให้คนพิเศษ</p>
+    </section>
+
+    <section class="workspace">
+      <aside class="panel settings-panel">
+        <h2>♡ รายละเอียดคำอวยพร</h2>
+        <label>ชื่อผู้รับ
+          <input id="recipientName" type="text" placeholder="เช่น มะนาว">
+        </label>
+        <label>หัวข้อการ์ด
+          <input id="cardTitle" type="text" value="Happy New Year 2027">
+        </label>
+        <label>ข้อความอวยพร
+          <textarea id="message" rows="4" placeholder="ขอให้ปีนี้เป็นปีที่ใจดีกับเธอนะ..."></textarea>
+        </label>
+        <label>จาก
+          <input id="sender" type="text" placeholder="จาก...">
+        </label>
+
+        <div class="section-line"></div>
+        <h2>✧ รูปแบบการ์ด</h2>
+        <div class="choice-row">
+          <label class="choice"><input type="radio" name="layout" value="poster" checked> โปสเตอร์ 1 หน้า</label>
+          <label class="choice"><input type="radio" name="layout" value="book"> สมุดเปิด 2 หน้า</label>
+        </div>
+
+        <div class="section-line"></div>
+        <h2>✧ ตกแต่งการ์ด</h2>
+        <label class="upload-button">＋ เพิ่มรูป / สติกเกอร์
+          <input id="imageUpload" type="file" accept="image/*" multiple hidden>
+        </label>
+        <button id="addText" class="secondary-button" type="button">＋ เพิ่มข้อความบนการ์ด</button>
+        <label>สีพื้นหลัง
+          <input id="backgroundColor" type="color" value="#30234f">
+        </label>
+        <p class="hint">แตะวัตถุบนการ์ดเพื่อเลือก แล้วลากเพื่อย้ายตำแหน่ง</p>
+
+        <div class="section-line"></div>
+        <h2>✧ ปรับแต่งวัตถุที่เลือก</h2>
+        <label>ขนาดรูป / ข้อความ
+          <input id="scale" type="range" min="30" max="250" value="100">
+        </label>
+        <label>การหมุน
+          <input id="rotate" type="range" min="-180" max="180" value="0">
+        </label>
+        <label>ขนาดตัวอักษร
+          <input id="fontSize" type="range" min="10" max="64" value="24" disabled>
+        </label>
+        <label>สีตัวอักษร
+          <input id="textColor" type="color" value="#ffffff" disabled>
+        </label>
+        <button id="deleteObject" class="danger-button" type="button">ลบวัตถุที่เลือก</button>
+        <p class="hint">ถ้าต้องการแก้ข้อความ ให้ดับเบิลคลิกข้อความบนการ์ด</p>
+        <button id="publish" class="publish-button" type="button">สร้างลิงก์การ์ด ♡</button>
+        <p id="publishStatus" class="status" aria-live="polite"></p>
+      </aside>
+
+      <section class="preview-area">
+        <div class="preview-heading">
+          <div><p class="eyebrow">LIVE PREVIEW</p><h2>ตัวอย่างการ์ดของเรา</h2></div>
+          <button id="downloadPreview" class="small-button" type="button">ดาวน์โหลด PNG</button>
+        </div>
+        <div id="cardStage" class="card-stage">
+          <article id="cardCanvas" class="card-canvas poster">
+            <div class="card-glow"></div>
+            <div class="card-content">
+              <p class="card-kicker">✦ A NEW CHAPTER BEGINS ✦</p>
+              <p id="previewRecipient" class="preview-recipient">To someone special</p>
+              <h2 id="previewTitle">Happy New Year 2027</h2>
+              <p id="previewMessage">ขอให้ปีนี้เต็มไปด้วยรอยยิ้ม ความสุข และเรื่องราวดี ๆ นะ ♡</p>
+              <p id="previewSender" class="preview-sender">With love,</p>
+            </div>
+            <div id="objectLayer" class="object-layer"></div>
+            <div class="card-footer">MIDNIGHT WISHES · 2027</div>
+          </article>
+        </div>
+        <p class="preview-help">รูปและข้อความที่เพิ่มสามารถลาก ย่อ–ขยาย และหมุนได้</p>
+      </section>
+    </section>
+  </main>
+
+  <main id="recipientPage" class="recipient-page hidden">
+    <section class="gift-wrap">
+      <p class="eyebrow">A LITTLE SURPRISE FOR YOU</p>
+      <div id="giftBox" class="gift-box" role="button" tabindex="0" aria-label="เปิดของขวัญ">
+        <div class="gift-lid"></div><div class="gift-body"></div><div class="gift-ribbon"></div>
+      </div>
+      <h1 id="giftHeading">มีของขวัญเล็ก ๆ มาฝาก ♡</h1>
+      <p id="giftSubheading">แตะกล่องของขวัญเพื่อเปิดดูคำอวยพร</p>
+      <div id="recipientResult" class="recipient-result hidden">
+        <img id="recipientImage" alt="การ์ดอวยพรปีใหม่">
+        <button id="downloadCard" class="publish-button" type="button">ดาวน์โหลดการ์ด PNG ♡</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>made with a little stardust ✦</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
